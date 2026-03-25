@@ -3,30 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heaven Storm Game</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f0f0; }
-        h1 { text-align: center; }
-        #gameCanvas { border: 1px solid #000; display: block; margin: 0 auto; }
-    </style>
+    <title>Heaven Storm</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Welcome to Heaven Storm Game</h1>
+    <h1>Welcome to Heaven Storm</h1>
     <canvas id="gameCanvas" width="800" height="600"></canvas>
-    <script>
-        // Game variables and logic here
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-
-        function gameLoop() {
-            // Drawing and game logic
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'blue';
-            ctx.fillRect(50, 50, 100, 100);
-            requestAnimationFrame(gameLoop);
-        }
-
-        gameLoop();
-    </script>
+    <script src="game.js"></script>
 </body>
 </html>
+
+/* style.css */
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+}
+h1 {
+    color: white;
+}
+
+/* game.js */
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+class Player {
+    constructor() {
+        this.x = canvas.width / 2;
+        this.y = canvas.height - 50;
+        this.width = 50;
+        this.height = 50;
+        this.speed = 5;
+        this.bullets = [];
+    }
+    move(direction) {
+        if (direction === 'left' && this.x > 0) {
+            this.x -= this.speed;
+        } else if (direction === 'right' && this.x < canvas.width - this.width) {
+            this.x += this.speed;
+        }
+    }
+    shoot() {
+        this.bullets.push({ x: this.x + this.width / 2, y: this.y, speed: 3 });
+    }
+}
+
+// Additional game mechanics, enemies, upgrades, and features would be coded here...
